@@ -1,0 +1,5 @@
+sphinx>=7,<8
+sphinx-rtd-theme>=2,<3
+myst-parser>=2,<3
+nbsphinx>=0.9,<1
+ipykernel>=6,<7
