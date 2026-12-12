@@ -26,4 +26,4 @@ You'll need to install the following packages in order to run the codes.
 ```bash
 git clone https://github.com/<your-username>/<your-repo>.git
 cd <your-repo>
-pip install -r requirements.txt
+pip install -r Requirements.txt
