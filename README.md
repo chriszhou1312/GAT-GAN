@@ -10,7 +10,7 @@ GAT‑GAN learns distribution‑aware low‑dimensional latent embeddings by com
 ## Getting started
 See [GAT-GAN documentation](https://gat-gan.readthedocs.io/en/latest/).
 
-## Requirements
+## requirements
 You'll need to install the following packages in order to run the codes.
 * tensorflow==2.10.0
 * numpy==1.26.4
