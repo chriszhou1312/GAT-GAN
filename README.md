@@ -9,7 +9,6 @@ GAT‑GAN learns distribution‑aware low‑dimensional latent embeddings by com
 
 ## Requirements
 You'll need to install the following packages in order to run the codes.
-* python==3.10.8
 * tensorflow==2.10.0
 * numpy==1.26.4
 * scanpy==1.10.3
@@ -19,7 +18,6 @@ You'll need to install the following packages in order to run the codes.
 * scikit-learn==1.5.1
 * tqdm==4.66.5
 * matplotlib==3.8.4
-* r-base==4.3.1
 * rpy2==3.5.11
 
 ## Installation
