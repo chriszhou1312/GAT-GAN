@@ -2,7 +2,7 @@
 
 ## Software dependencies
 
-GAT-GAN uses Python 3.10, TensorFlow 2.10, Scanpy and an R dependency for mclust. We recommend using a separate conda environment and running on Linux.
+GAT-GAN uses Python 3.10, TensorFlow 2.10, Scanpy and an R dependency for mclust. We recommend using a separate conda environment.
 
 Create and activate the environment:
 
