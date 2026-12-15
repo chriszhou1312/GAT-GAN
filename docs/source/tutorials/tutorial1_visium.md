@@ -1,18 +1,18 @@
 # Tutorial 1: Spatial domain identification on 10X Visium
 
-This tutorial shows how to use GAT-GAN to identify spatial domains on the human dorsolateral prefrontal cortex (DLPFC) Visium dataset. We use section `151673` as a worked example: load the data, train GAT-GAN, cluster the spots with `mclust`, and evaluate the result against the manual layer annotation with the Adjusted Rand Index (ARI).
+This tutorial shows how to use GAT-GAN to identify spatial domains on the human dorsolateral prefrontal cortex (DLPFC) Visium dataset. We use section 151673 as a worked example: load the data, train GAT-GAN, cluster the spots with mclust, and evaluate the result against the manual layer annotation with the Adjusted Rand Index (ARI).
 
 ## Dataset
 
 The DLPFC dataset contains 12 Visium sections from three donors, each with a manual annotation of the cortical layers that serves as ground truth. The data are released by the Lieber Institute for Brain Development and described in the [spatialLIBD project](https://research.libd.org/spatialLIBD/).
 
-The raw Space Ranger output for each section can be downloaded from AWS, for example section `151673`:
+The raw Space Ranger output for each section can be downloaded from AWS, for example section 151673:
 
 ```text
 https://spatial-dlpfc.s3.us-east-2.amazonaws.com/h5/151673_filtered_feature_bc_matrix.h5
 ```
 
-Replace `151673` with any of the other section IDs to download the remaining samples. The spot-level manual annotation used as ground truth is available through the `spatialLIBD` R/Bioconductor package (`fetch_data(type = "spe")`).
+Replace 151673 with any of the other section IDs to download the remaining samples. The spot-level manual annotation used as ground truth is available through the spatialLIBD R/Bioconductor package (fetch_data(type = "spe")).
 
 Place each section in its own directory with the following layout:
 
@@ -24,11 +24,11 @@ Data/
     └── 151673_truth.txt
 ```
 
-`151673_truth.txt` is a tab-separated file of manual layer labels indexed by spot barcode.
+151673_truth.txt is a tab-separated file of manual layer labels indexed by spot barcode.
 
 ## Load and preprocess the data
 
-Set the R environment before importing GAT-GAN, because `mclust` is called through `rpy2`. Adjust the paths to your own installation.
+Set the R environment before importing GAT-GAN, because mclust is called through rpy2. Adjust the paths to your own installation.
 
 ```python
 import os
@@ -52,7 +52,7 @@ os.environ["R_USER"] = "/path/to/site-packages/rpy2"   # e.g. D:\anaconda\Lib\si
 import GATGAN
 ```
 
-Read a section with `sc.read_visium`, select highly variable genes, normalize and log-transform the counts.
+Read a section with sc.read_visium, select highly variable genes, normalize and log-transform the counts.
 
 ```python
 section_id = "151673"
@@ -66,7 +66,7 @@ sc.pp.normalize_total(adata, target_sum=1e4)
 sc.pp.log1p(adata)
 ```
 
-Load the manual layer annotation into `adata.obs["Ground Truth"]` so we can evaluate the clustering later.
+Load the manual layer annotation into adata.obs["Ground Truth"] so we can evaluate the clustering later.
 
 ```python
 ann_file = os.path.join("Data", section_id, f"{section_id}_truth.txt")
@@ -77,7 +77,7 @@ adata.obs["Ground Truth"] = ann.loc[adata.obs_names, "Ground Truth"]
 
 ## Train GAT-GAN
 
-Build the spatial neighbor graph, then train GAT-GAN inside a TensorFlow graph and session. Each DLPFC section uses its own hyperparameters; for `151673` we use `dim1=60`, `dim2=470`, `cy_num=70` and `gloss_weight=10`, with seven clusters for the six cortical layers plus white matter. See [Processing all DLPFC sections](#processing-all-dlpfc-sections) for the full parameter table.
+Build the spatial neighbor graph, then train GAT-GAN inside a TensorFlow graph and session. Each DLPFC section uses its own hyperparameters; for 151673 we use dim1=60, dim2=470, cy_num=70 and gloss_weight=10, with seven clusters for the six cortical layers plus white matter. See [Processing all DLPFC sections](#processing-all-dlpfc-sections) for the full parameter table.
 
 ```python
 dim1, dim2, cy_num, gloss_weight = 60, 470, 70, 10
@@ -101,7 +101,7 @@ with graph.as_default():
 
 ## Cluster and evaluate
 
-`mclust_R` assigns the final domain labels from the learned embedding. We compare them with the manual annotation using ARI, and report three internal clustering metrics computed on the embedding.
+mclust_R assigns the final domain labels from the learned embedding. We compare them with the manual annotation using ARI, and report three internal clustering metrics computed on the embedding.
 
 ```python
 from sklearn.metrics.cluster import adjusted_rand_score
