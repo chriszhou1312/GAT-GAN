@@ -77,7 +77,7 @@ adata.obs["Ground Truth"] = ann.loc[adata.obs_names, "Ground Truth"]
 
 ## Train GAT-GAN
 
-Build the spatial neighbor graph, then train GAT-GAN inside a TensorFlow graph and session. Each DLPFC section uses its own hyperparameters; for 151673 we use dim1=60, dim2=470, cy_num=70 and gloss_weight=10, with seven clusters for the six cortical layers plus white matter. See [Processing all DLPFC sections](#processing-all-dlpfc-sections) for the full parameter table.
+Build the spatial neighbor graph, then train GAT-GAN. Each DLPFC section uses its own hyperparameters; for 151673 we use dim1=60, dim2=470, cy_num=70 and gloss_weight=10, with seven clusters for the six cortical layers plus white matter. See [Processing all DLPFC sections](#processing-all-dlpfc-sections) for the full parameter table.
 
 ```python
 dim1, dim2, cy_num, gloss_weight = 60, 470, 70, 10
@@ -85,18 +85,15 @@ n_clusters = 7
 
 GATGAN.Cal_Spatial_Net(adata, rad_cutoff=150)
 
-graph = tf.Graph()
-with graph.as_default():
-    with tf.compat.v1.Session(graph=graph) as sess:
-        trained_adata = GATGAN.train_GATGAN(
-            adata,
-            alpha=0,
-            hidden_dims=[dim2, dim1, 30],    # [470, 60, 30]
-            hidden_dims_dis=[dim1, dim2],    # [60, 470]
-            n_clusters=n_clusters,
-            cy_num=cy_num,
-            gloss_weight=gloss_weight,
-        )
+trained_adata = GATGAN.train_GATGAN(
+    adata,
+    alpha=0,
+    hidden_dims=[dim2, dim1, 30],    # [470, 60, 30]
+    hidden_dims_dis=[dim1, dim2],    # [60, 470]
+    n_clusters=n_clusters,
+    cy_num=cy_num,
+    gloss_weight=gloss_weight,
+)
 ```
 
 ## Cluster and evaluate
