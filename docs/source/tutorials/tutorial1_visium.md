@@ -1,18 +1,18 @@
 # Tutorial 1: Spatial domain identification on 10X Visium
 
-This tutorial shows how to use GAT-GAN to identify spatial domains on the human dorsolateral prefrontal cortex (DLPFC) Visium dataset. We use section `151673` as a worked example: load the data, train GAT-GAN, cluster the spots with `mclust`, and evaluate the result against the manual layer annotation with the Adjusted Rand Index (ARI).
+This tutorial shows how to use GAT-GAN to identify spatial domains on the human dorsolateral prefrontal cortex (DLPFC) Visium dataset. We use section 151673 as a worked example: load the data, train GAT-GAN, cluster the spots with mclust, and evaluate the result against the manual layer annotation with the Adjusted Rand Index (ARI).
 
 ## Dataset
 
 The DLPFC dataset contains 12 Visium sections from three donors, each with a manual annotation of the cortical layers that serves as ground truth. The data are released by the Lieber Institute for Brain Development and described in the [spatialLIBD project](https://research.libd.org/spatialLIBD/).
 
-The raw Space Ranger output for each section can be downloaded from AWS, for example section `151673`:
+The raw Space Ranger output for each section can be downloaded from AWS, for example section 151673:
 
 ```text
 https://spatial-dlpfc.s3.us-east-2.amazonaws.com/h5/151673_filtered_feature_bc_matrix.h5
 ```
 
-Replace `151673` with any of the other section IDs to download the remaining samples. The spot-level manual annotation used as ground truth is available through the `spatialLIBD` R/Bioconductor package (`fetch_data(type = "spe")`).
+Replace 151673 with any of the other section IDs to download the remaining samples. The spot-level manual annotation used as ground truth is available through the spatialLIBD R/Bioconductor package (fetch_data(type = "spe")).
 
 Place each section in its own directory with the following layout:
 
@@ -24,11 +24,11 @@ Data/
     └── 151673_truth.txt
 ```
 
-`151673_truth.txt` is a tab-separated file of manual layer labels indexed by spot barcode.
+151673_truth.txt is a tab-separated file of manual layer labels indexed by spot barcode.
 
 ## Load and preprocess the data
 
-Set the R environment before importing GAT-GAN, because `mclust` is called through `rpy2`. Eager execution must be disabled before importing the model. Adjust the R paths to your own installation.
+Set the R environment before importing GAT-GAN, because mclust is called through rpy2. Eager execution must be disabled before importing the model. Adjust the R paths to your own installation.
 
 ```python
 import os
@@ -67,7 +67,7 @@ os.makedirs(spatial_dir, exist_ok=True)
 os.makedirs(paga_dir, exist_ok=True)
 ```
 
-Read a section with `sc.read_visium`, select highly variable genes, normalize and log-transform the counts.
+Read a section with sc.read_visium, select highly variable genes, normalize and log-transform the counts.
 
 ```python
 input_dir = os.path.join("Data", section_id)
@@ -80,7 +80,7 @@ sc.pp.normalize_total(adata, target_sum=1e4)
 sc.pp.log1p(adata)
 ```
 
-Load the manual layer annotation into `adata.obs["Ground Truth"]` so we can evaluate the clustering later.
+Load the manual layer annotation into adata.obs["Ground Truth"] so we can evaluate the clustering later.
 
 ```python
 ann_file = os.path.join("Data", section_id, f"{section_id}_truth.txt")
@@ -91,7 +91,7 @@ adata.obs["Ground Truth"] = ann.loc[adata.obs_names, "Ground Truth"]
 
 ## Train GAT-GAN
 
-Build the spatial neighbor graph, then train GAT-GAN. Each DLPFC section uses its own hyperparameters; for `151673` we use `dim1=60`, `dim2=470`, `cy_num=70` and `gloss_weight=10`, with seven clusters for the six cortical layers plus white matter. See [Hyperparameters for other sections](#hyperparameters-for-other-sections) for the full parameter table.
+Build the spatial neighbor graph, then train GAT-GAN. Each DLPFC section uses its own hyperparameters; for 151673 we use dim1=60, dim2=470, cy_num=70 and gloss_weight=10, with seven clusters for the six cortical layers plus white matter. See [Hyperparameters for other sections](#hyperparameters-for-other-sections) for the full parameter table.
 
 ```python
 n_clusters = 7
@@ -111,7 +111,7 @@ trained_adata = GATGAN.train_GATGAN(
 
 ## Cluster and evaluate
 
-`mclust_R` assigns the final domain labels from the learned embedding. We compare them with the manual annotation using ARI, and report three internal clustering metrics computed on the embedding.
+mclust_R assigns the final domain labels from the learned embedding. We compare them with the manual annotation using ARI, and report three internal clustering metrics computed on the embedding.
 
 ```python
 from sklearn.metrics.cluster import adjusted_rand_score
@@ -135,7 +135,7 @@ print(f"    Davies-Bouldin Score: {davies_bouldin_score(features, labels):.4f}")
 
 ## Visualize and save the results
 
-Plot the learned domains in UMAP and in tissue space, and compare them with the manual annotation using a PAGA plot. Each figure is saved to the corresponding subdirectory under `results/DLPFC/GAT-GAN/test_visualization`.
+Plot the learned domains in UMAP and in tissue space, and compare them with the manual annotation using a PAGA plot. Each figure is saved to the corresponding subdirectory under results/DLPFC/GAT-GAN/test_visualization.
 
 UMAP:
 
@@ -195,7 +195,7 @@ plt.close()
 
 ## Hyperparameters for other sections
 
-The 12 sections use different hyperparameters. To analyze another section, change `section_id` and set the matching `(dim1, dim2, cy_num, gloss_weight)` from the table below. Note that four sections are annotated with five domains rather than seven.
+The 12 sections use different hyperparameters. To analyze another section, change section_id and set the matching (dim1, dim2, cy_num, gloss_weight) from the table below. Note that four sections are annotated with five domains rather than seven.
 
 ```python
 param_mapping = {
@@ -215,7 +215,7 @@ param_mapping = {
 }
 ```
 
-The number of clusters is seven for most sections and five for `151669`, `151670`, `151671` and `151672`:
+The number of clusters is seven for most sections and five for 151669, 151670, 151671 and 151672:
 
 ```python
 n_clusters = 5 if section_id in ["151669", "151670", "151671", "151672"] else 7
