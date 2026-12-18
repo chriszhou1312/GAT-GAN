@@ -10,7 +10,7 @@ https://cf.10xgenomics.com/samples/spatial-exp/2.0.0/CytAssist_FFPE_Human_Breast
 https://cf.10xgenomics.com/samples/spatial-exp/2.0.0/CytAssist_FFPE_Human_Breast_Cancer/CytAssist_FFPE_Human_Breast_Cancer_spatial.tar.gz
 ```
 
-Place the files in a directory named after the section, with a tab-separated annotation file containing a `fine_annot_type` column of reference labels.
+Place the files in a directory named after the section, with a tab-separated annotation file containing a fine_annot_type column of reference labels.
 
 ```text
 Data/
@@ -44,7 +44,7 @@ os.environ["R_HOME"] = "/path/to/R-4.3.1"              # e.g. D:\R\R-4.3.1 on Wi
 os.environ["R_USER"] = "/path/to/site-packages/rpy2"   # e.g. D:\anaconda\Lib\site-packages\rpy2
 ```
 
-Read and preprocess the section, and load the ground-truth labels from the `fine_annot_type` column of the TSV file.
+Read and preprocess the section, and load the ground-truth labels from the fine_annot_type column of the TSV file.
 
 ```python
 section_id = "Human_Breast_Cancer"
