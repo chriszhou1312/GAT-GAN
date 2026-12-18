@@ -4,7 +4,7 @@
 
 ## Search strategy
 
-The search evaluates every candidate parameter set on every section: five sets times twelve sections gives sixty training rounds. For each round the same workflow as in Tutorial 1 is run — read and preprocess the section, build the spatial network, train GAT-GAN, cluster with `mclust` — and three metrics are recorded:
+The search evaluates every candidate parameter set on every section: five sets times twelve sections gives sixty training rounds. For each round the same workflow as in Tutorial 1 is run — read and preprocess the section, build the spatial network, train GAT-GAN, cluster with mclust — and three metrics are recorded:
 
 - **ARI** (Adjusted Rand Index): agreement with the manual layer annotation.
 - **SC** (Silhouette score): how well separated the clusters are in the embedding.
@@ -14,7 +14,7 @@ The key point is that **ARI is recorded for reporting only, not for selecting pa
 
 ## Define the candidates
 
-Each candidate is a named dictionary of the four parameters that matter most: `dim1` and `dim2` control the encoder/decoder widths, `cy_num` is the number of samples drawn per component for the adversarial prior, and `gloss_weight` weights the adversarial loss.
+Each candidate is a named dictionary of the four parameters that matter most: dim1 and dim2 control the encoder/decoder widths, cy_num is the number of samples drawn per component for the adversarial prior, and gloss_weight weights the adversarial loss.
 
 ```python
 PARAM_SETS = [
@@ -67,7 +67,7 @@ def save_progress(rows, path):
 
 ## Run the grid search
 
-For every parameter-set/section combination, the code trains GAT-GAN, clusters the spots with `mclust`, and records SC, CH in `summary_all.csv`. The table is saved after each round, so an interrupted search can be resumed.
+For every parameter-set/section combination, the code trains GAT-GAN, clusters the spots with mclust, and records SC, CH in summary_all.csv. The table is saved after each round, so an interrupted search can be resumed.
 
 ```python
 if os.path.exists(RESULT_CSV):
@@ -163,7 +163,7 @@ for param_name, params in PARAM_SETS:
 
 ## Rank and select the best parameters
 
-After all rounds finish, failed rounds are dropped and the remaining rows are ranked. Within each parameter set, sections are ranked by SC and CH in descending order; the two ranks are averaged into `mean_rank`. For each section, the parameter set with the smallest `mean_rank` is chosen. Rows that tie for the minimum are all kept.
+After all rounds finish, failed rounds are dropped and the remaining rows are ranked. Within each parameter set, sections are ranked by SC and CH in descending order; the two ranks are averaged into mean_rank. For each section, the parameter set with the smallest mean_rank is chosen. Rows that tie for the minimum are all kept.
 
 ```python
 final_df = pd.read_csv(RESULT_CSV).dropna(subset=["SC", "CH"])
@@ -192,7 +192,7 @@ if not final_df.empty:
 
 ## Output files
 
-The search writes three CSV files under `results/DLPFC/GAT-GAN/grid_search/`:
+The search writes three CSV files under results/DLPFC/GAT-GAN/grid_search/:
 
 | File                          | Content                                                                                                                    |
 | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
@@ -203,7 +203,7 @@ The search writes three CSV files under `results/DLPFC/GAT-GAN/grid_search/`:
 
 ## Apply the selected parameters
 
-Read the winning combinations and plug them into the workflow of Tutorial 1. The CSV records each winner by its `param_set` name; use that name to look up the parameter values from `PARAM_SETS`:
+Read the winning combinations and plug them into the workflow of Tutorial 1. The CSV records each winner by its param_set name; use that name to look up the parameter values from PARAM_SETS:
 
 ```python
 best_df = pd.read_csv(
@@ -216,4 +216,4 @@ param_mapping = {
 }
 ```
 
-Each value in `param_mapping` is a dictionary such as `dict(dim1=60, dim2=470, cy_num=70, gloss_weight=10)`, ready to pass to `train_GATGAN`. If a section appears more than once because of a tie, keep any one of the tied rows. The number of clusters is still five for `151669`, `151670`, `151671` and `151672`, and seven for the remaining sections.
+Each value in param_mapping is a dictionary such as dict(dim1=60, dim2=470, cy_num=70, gloss_weight=10), ready to pass to train_GATGAN. If a section appears more than once because of a tie, keep any one of the tied rows. The number of clusters is still five for 151669, 151670, 151671 and 151672, and seven for the remaining sections.
