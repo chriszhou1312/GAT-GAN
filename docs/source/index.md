@@ -12,6 +12,8 @@ tutorials/tutorial1_visium
 tutorials/tutorial2_parameter_selection
 tutorials/tutorial3_breast_cancer
 tutorials/tutorial4_starmap
+tutorials/tutorial5_osmfish
+tutorials/tutorial6_stereo_seq
 api
 ```
 
