@@ -4,7 +4,7 @@ This tutorial applies GAT-GAN to a STARmap section of the mouse visual cortex.
 
 ## Dataset
 
-The section is the STARmap mouse visual cortex dataset from Wang et al., *Science* (2018). It is provided as an `.h5ad` file with the manual layer labels stored in `adata.obs["label"]`. A processed file is available from [Zenodo](https://zenodo.org/records/15599070).
+The section is the STARmap mouse visual cortex dataset from Wang et al., *Science* (2018). It is provided as an .h5ad file with the manual layer labels stored in adata.obs["label"]. A processed file is available from [Zenodo](https://zenodo.org/records/15599070).
 
 ```text
 Data/
@@ -35,7 +35,7 @@ os.environ["R_HOME"] = "/path/to/R-4.3.1"              # e.g. D:\R\R-4.3.1 on Wi
 os.environ["R_USER"] = "/path/to/site-packages/rpy2"   # e.g. D:\anaconda\Lib\site-packages\rpy2
 ```
 
-Read the `.h5ad` file, select highly variable genes, and normalize and log-transform the counts.
+Read the .h5ad file, select highly variable genes, and normalize and log-transform the counts.
 
 ```python
 output_dir = os.path.join(".", "results", "STARmap", "GATGAN")
@@ -69,7 +69,7 @@ adata = GATGAN.mclust_R(adata, used_obsm="GATGAN", num_cluster=n_clusters)
 
 ## Evaluate the clustering
 
-Compute ARI against the layer labels in `adata.obs["label"]`.
+Compute ARI against the layer labels in adata.obs["label"].
 
 ```python
 ARI = adjusted_rand_score(adata.obs["label"], adata.obs["mclust"])
