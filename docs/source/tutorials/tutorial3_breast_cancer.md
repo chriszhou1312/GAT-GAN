@@ -1,17 +1,17 @@
 # Tutorial 3: Spatial domain identification on human breast cancer
 
-This tutorial applies GAT-GAN to a 10X Visium section of human breast cancer. It follows the same overall workflow as [Tutorial 1](tutorial1_visium.md) — load the data, train GAT-GAN, cluster the spots and evaluate against an annotation — but uses a KNN spatial network and a wider network architecture suited to this dataset.
+This tutorial applies GAT-GAN to a 10X Visium section of human breast cancer. It follows the same workflow as [Tutorial 1](tutorial1_visium.md).
 
 ## Dataset
 
-The breast cancer section comes from the CytAssist FFPE human breast cancer Visium dataset released by 10X Genomics and described in Janesick et al., *Nature Communications* (2023). The raw Space Ranger output can be downloaded from the 10X data portal:
+The section comes from the CytAssist FFPE human breast cancer Visium dataset from 10X Genomics (Janesick et al., *Nature Communications*, 2023). Download the Space Ranger output from the 10X data portal:
 
 ```text
 https://cf.10xgenomics.com/samples/spatial-exp/2.0.0/CytAssist_FFPE_Human_Breast_Cancer/CytAssist_FFPE_Human_Breast_Cancer_filtered_feature_bc_matrix.h5
 https://cf.10xgenomics.com/samples/spatial-exp/2.0.0/CytAssist_FFPE_Human_Breast_Cancer/CytAssist_FFPE_Human_Breast_Cancer_spatial.tar.gz
 ```
 
-Place the files in a directory named after the section, together with a tab-separated annotation file. The annotation contains a column `fine_annot_type` holding the reference label for each spot.
+Place the files in a directory named after the section, with a tab-separated annotation file containing a `fine_annot_type` column of reference labels.
 
 ```text
 Data/
@@ -23,7 +23,7 @@ Data/
 
 ## Load and preprocess the data
 
-Set the R environment before importing GAT-GAN, because `mclust` is called through `rpy2`. Eager execution must be disabled before importing the model. Adjust the R paths to your own installation.
+Set the R environment and disable eager execution before importing GAT-GAN. Adjust the R paths to your own installation.
 
 ```python
 import os
@@ -45,7 +45,7 @@ os.environ["R_HOME"] = "/path/to/R-4.3.1"              # e.g. D:\R\R-4.3.1 on Wi
 os.environ["R_USER"] = "/path/to/site-packages/rpy2"   # e.g. D:\anaconda\Lib\site-packages\rpy2
 ```
 
-Read the section, select highly variable genes, and normalize and log-transform the counts. Unlike the DLPFC tutorial, the ground-truth file here is a TSV with a header, and the label column is `fine_annot_type`.
+Read and preprocess the section, and load the ground-truth labels from the `fine_annot_type` column of the TSV file.
 
 ```python
 section_id = "Human_Breast_Cancer"
@@ -63,7 +63,7 @@ ann = pd.read_csv(ann_file, sep="\t", index_col=0)
 adata.obs["Ground Truth"] = ann.loc[adata.obs_names, "fine_annot_type"]
 ```
 
-Create the directories where the figures will be saved.
+Create output directories for the figures.
 
 ```python
 base_dir = "results/cancer/GAT-GAN"
@@ -78,7 +78,7 @@ os.makedirs(paga_dir, exist_ok=True)
 
 ## Train GAT-GAN
 
-This dataset uses a KNN spatial network with six neighbours rather than a radius cutoff, and disables the graph PCA step with `is_gpca=False`. Twenty clusters are requested to resolve the fine annotation types.
+Build a KNN spatial network, train GAT-GAN, and cluster the spots into 20 domains.
 
 ```python
 n_clusters = 20
@@ -96,7 +96,7 @@ clustered_adata = GATGAN.mclust_R(
 
 ## Evaluate the clustering
 
-Compare the learned labels with the manual annotation using ARI on the spots that have a ground-truth label.
+Compute ARI against the manual annotation on labeled spots.
 
 ```python
 obs_df = clustered_adata.obs.dropna()
@@ -106,7 +106,7 @@ print(f"Adjusted Rand Index (ARI) for {section_id}: {ARI:.4f}")
 
 ## Visualize the results
 
-Compute UMAP on the learned representation and save it together with the spatial plots. The spatial plots are produced by `GATGAN.plot_map`, once for the predicted labels and once for the manual annotation.
+Compute UMAP and save it together with spatial plots of the predicted and manual labels.
 
 ```python
 sc.pp.neighbors(clustered_adata, use_rep="STAGATE")
@@ -132,7 +132,7 @@ for color in ["mclust", "Ground Truth"]:
     )
 ```
 
-Finally, save a PAGA plot that compares the predicted domains with the manual annotation.
+Save a PAGA plot of the predicted domains and the manual annotation.
 
 ```python
 used_adata = clustered_adata[pd.notna(clustered_adata.obs["Ground Truth"]), :]
