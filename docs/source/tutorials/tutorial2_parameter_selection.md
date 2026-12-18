@@ -67,7 +67,7 @@ def save_progress(rows, path):
 
 ## Run the grid search
 
-The outer loop iterates over parameter sets and the inner loop over sections. Every round is run independently so that repeated training does not carry variables over from the previous round. A round that already has all three metrics in `summary_all.csv` is skipped, which lets the search resume after an interruption. Failed rounds are recorded with empty metrics so they are retried on the next run.
+For every parameter-set/section combination, the code trains GAT-GAN, clusters the spots with `mclust`, and records SC, CH in `summary_all.csv`. The table is saved after each round, so an interrupted search can be resumed.
 
 ```python
 if os.path.exists(RESULT_CSV):
@@ -160,8 +160,6 @@ for param_name, params in PARAM_SETS:
         finally:
             gc.collect()
 ```
-
-Because `save_progress` writes the full table after every round, you can stop the search at any time and restart it later; completed rounds will be skipped and only the missing ones re-run.
 
 ## Rank and select the best parameters
 
