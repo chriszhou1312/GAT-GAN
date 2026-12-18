@@ -221,6 +221,3 @@ The number of clusters is seven for most sections and five for `151669`, `151670
 n_clusters = 5 if section_id in ["151669", "151670", "151671", "151672"] else 7
 ```
 
-## Expected output
-
-GAT-GAN produces spatial domains that closely follow the cortical layers of the DLPFC. Section `151673` typically reaches an ARI of about 0.6 against the manual annotation. The spatial plot shows contiguous layers rather than scattered clusters, and the PAGA plot shows how the predicted domains relate to the manual layers. All figures are written to `results/DLPFC/GAT-GAN/test_visualization/`.
