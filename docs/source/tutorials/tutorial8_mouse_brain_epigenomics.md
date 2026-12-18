@@ -85,7 +85,7 @@ adata_lsi.X = (X_scaled - min_vals) / range_vals * 10.0
 
 ## Train GAT-GAN
 
-Build a KNN spatial graph, train GAT-GAN with 14 clusters, cluster the spots with mclust, and save the clustered AnnData.
+Build a KNN spatial graph, train GAT-GAN, cluster the spots with mclust, and save the clustered AnnData.
 
 ```python
 n_clusters = 14
