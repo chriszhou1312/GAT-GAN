@@ -11,6 +11,7 @@ quickstart
 tutorials/tutorial1_visium
 tutorials/tutorial2_parameter_selection
 tutorials/tutorial3_breast_cancer
+tutorials/tutorial4_starmap
 api
 ```
 
