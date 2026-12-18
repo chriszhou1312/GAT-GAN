@@ -1,6 +1,6 @@
 # Tutorial 6: Spatial domain identification on Stereo-seq mouse olfactory bulb
 
-This tutorial applies GAT-GAN to a Stereo-seq section of the mouse olfactory bulb. The data is built from raw count and coordinate tables rather than an `.h5ad` file.
+This tutorial applies GAT-GAN to a Stereo-seq section of the mouse olfactory bulb. The data is built from raw count and coordinate tables rather than an .h5ad file.
 
 ## Dataset
 
@@ -16,7 +16,7 @@ Data/
 
 ## Load and preprocess the data
 
-Disable eager execution, then read the count matrix and coordinates and build an `AnnData` object. The coordinates are placed in `adata.obsm["spatial"]`.
+Disable eager execution, then read the count matrix and coordinates and build an AnnData object. The coordinates are placed in adata.obsm["spatial"].
 
 ```python
 import tensorflow as tf
@@ -71,7 +71,7 @@ sc.pp.log1p(adata)
 
 ## Train GAT-GAN
 
-Build the spatial neighbor graph, train GAT-GAN with `data_type="Stereo"`, and cluster the spots with `mclust`.
+Build the spatial neighbor graph, train GAT-GAN with data_type="Stereo", and cluster the spots with mclust.
 
 ```python
 GATGAN.Cal_Spatial_Net(adata, rad_cutoff=50)
