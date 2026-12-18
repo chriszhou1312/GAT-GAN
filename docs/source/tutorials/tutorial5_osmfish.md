@@ -1,6 +1,6 @@
 # Tutorial 5: Spatial domain identification on osmFISH
 
-This tutorial applies GAT-GAN to the osmFISH mouse somatosensory cortex dataset. The analysis is driven by command-line arguments; see [Run the script](#run-the-script) for the parameters.
+This tutorial applies GAT-GAN to the osmFISH mouse somatosensory cortex dataset.
 
 ## Dataset
 
@@ -13,7 +13,7 @@ Data/
 
 ## Load and preprocess the data
 
-Disable eager execution, then read the input file and place the spatial coordinates in `adata.obsm["spatial"]`. Observations labeled `Excluded` in `Region` are removed.
+Disable eager execution, then read the input file and place the spatial coordinates in adata.obsm["spatial"]. Observations labeled Excluded in Region are removed.
 
 ```python
 import argparse
@@ -67,7 +67,7 @@ Select highly variable genes, then normalize and log-transform the counts.
 
 ## Train GAT-GAN
 
-Build the spatial neighbor graph, train GAT-GAN, and cluster the spots with `mclust`.
+Build the spatial neighbor graph, train GAT-GAN, and cluster the spots with mclust.
 
 ```python
     GATGAN.Cal_Spatial_Net(adata, rad_cutoff=args.rad_cutoff)
@@ -88,7 +88,7 @@ Build the spatial neighbor graph, train GAT-GAN, and cluster the spots with `mcl
 
 ## Evaluate the clustering
 
-Compute ARI against the `Region` labels.
+Compute ARI against the Region labels.
 
 ```python
     if "mclust" in adata.obs.columns:
@@ -160,16 +160,4 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
     main(args)
-```
-
-Run with the default parameters:
-
-```bash
-python run_osmFISH.py
-```
-
-Or override parameters on the command line:
-
-```bash
-python run_osmFISH.py --input_file Data/osmFISH_cortex.h5ad --n_clusters 11 --rad_cutoff 500
 ```
