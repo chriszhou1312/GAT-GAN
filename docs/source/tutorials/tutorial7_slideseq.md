@@ -1,6 +1,6 @@
 # Tutorial 7: Spatial domain identification on Slide-seqV2 mouse olfactory bulb
 
-This tutorial applies GAT-GAN to a Slide-seqV2 section of the mouse olfactory bulb. The data is built from raw count and bead location tables rather than an .h5ad file.
+This tutorial applies GAT-GAN to a Slide-seqV2 section of the mouse olfactory bulb.
 
 ## Dataset
 
