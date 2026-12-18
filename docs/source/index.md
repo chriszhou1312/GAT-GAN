@@ -9,6 +9,7 @@ GAT-GAN is designed for spatial domain identification, batch effect correction a
 installation
 quickstart
 tutorials/tutorial1_visium
+tutorials/tutorial2_parameter_selection
 api
 ```
 
