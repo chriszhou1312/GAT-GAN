@@ -14,6 +14,7 @@ tutorials/tutorial3_breast_cancer
 tutorials/tutorial4_starmap
 tutorials/tutorial5_osmfish
 tutorials/tutorial6_stereo_seq
+tutorials/tutorial7_slideseq
 api
 ```
 
