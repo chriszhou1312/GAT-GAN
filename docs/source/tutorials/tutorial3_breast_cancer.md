@@ -1,7 +1,6 @@
 # Tutorial 3: Spatial domain identification on human breast cancer
 
-This tutorial applies GAT-GAN to a 10X Visium section of human breast cancer. It follows the same workflow as [Tutorial 1](tutorial1_visium.md).
-
+This tutorial applies GAT-GAN to a 10X Visium section of human breast cancer.
 ## Dataset
 
 The section comes from the CytAssist FFPE human breast cancer Visium dataset from 10X Genomics (Janesick et al., *Nature Communications*, 2023). Download the Space Ranger output from the 10X data portal:
