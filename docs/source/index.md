@@ -15,6 +15,7 @@ tutorials/tutorial4_starmap
 tutorials/tutorial5_osmfish
 tutorials/tutorial6_stereo_seq
 tutorials/tutorial7_slideseq
+tutorials/tutorial8_mouse_brain_epigenomics
 api
 ```
 
