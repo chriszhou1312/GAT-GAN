@@ -40,7 +40,7 @@ import GATGAN
 
 np.random.seed(2024)
 
-adata = sc.read_h5ad("Data/mb/mouse_brain_dataset_1.h5ad")
+adata = sc.read_h5ad("Data/mb/mouse_brain_dataset.h5ad")
 true_label_df = pd.read_csv("Data/mb/adata_single _slice_BrainATAC_obs_region_refined.csv", index_col=0)
 
 if "spatial" not in adata.obsm:
@@ -89,7 +89,7 @@ Build a KNN spatial graph, train GAT-GAN, cluster the spots with mclust, and sav
 
 ```python
 n_clusters = 14
-output_dir = "results/mb1/GAT-GAN/downstream"
+output_dir = "results/mb/GAT-GAN/downstream"
 os.makedirs(output_dir, exist_ok=True)
 
 GATGAN.Cal_Spatial_Net(adata_lsi, k_cutoff=6, model="KNN")
@@ -111,7 +111,7 @@ clustered_adata = GATGAN.mclust_R(
     num_cluster=n_clusters
 )
 
-clustered_adata.write_h5ad("results/mb1/GAT-GAN/downstream/clustered_adata.h5ad")
+clustered_adata.write_h5ad("results/mb/GAT-GAN/downstream/clustered_adata.h5ad")
 ```
 
 ## Evaluate the results
