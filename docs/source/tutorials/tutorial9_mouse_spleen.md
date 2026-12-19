@@ -1,10 +1,10 @@
 # Tutorial 9: Spatial domain identification on mouse spleen
 
-This tutorial applies GAT-GAN to a mouse spleen section. The label column `Compartment` is used to compute the Adjusted Rand Index (ARI).
+This tutorial applies GAT-GAN to a mouse spleen section. The label column Compartment is used to compute the Adjusted Rand Index (ARI).
 
 ## Dataset
 
-The section is the mouse spleen data, stored as an `.h5ad` file.
+The section is the mouse spleen data, stored as an .h5ad file.
 
 ```text
 Data/
@@ -113,7 +113,7 @@ clustered_adata.write_h5ad(save_path)
 
 ## Visualize the results
 
-Save the spatial plot of the clustering result and the ground truth.
+Save the spatial plot of the clustering result.
 
 ```python
 plt.rcParams["figure.figsize"] = (3, 3)
