@@ -101,7 +101,7 @@ sc.pp.highly_variable_genes(combined_adata, flavor="seurat_v3", n_top_genes=3000
 
 ## Train GAT-GAN and correct batches with Harmony
 
-Train GAT-GAN to obtain the embeddings, then apply Harmony using the `batch` column.
+Train GAT-GAN to obtain the embeddings, then apply Harmony using the batch column.
 
 ```python
 trained_adata = GATGAN.train_GATGAN(
