@@ -164,7 +164,7 @@ def Stats_Spatial_Net(adata):
     ax.bar(plot_df.index, plot_df)
 
 
-def mclust_R(adata, num_cluster, modelNames='EEE', used_obsm='STAGATE', random_seed=2024):
+def mclust_R(adata, num_cluster, modelNames='EEE', used_obsm='GATGAN', random_seed=2024):
     """\
     Clustering using the mclust algorithm.
     The parameters are the same as those in the R package mclust.
@@ -224,7 +224,7 @@ def mclust_R(adata, num_cluster, modelNames='EEE', used_obsm='STAGATE', random_s
         cov_i = np.array(covariances[i], dtype=float, copy=True)
         # 用 eigvalsh：对称矩阵专用，返回升序实特征值
         eigvals = np.linalg.eigvalsh(cov_i)
-        # 降序，和 STAGATE.py 里的顺序保持一致
+        # 降序，和 GATGAN.py 里的顺序保持一致
         eigvals = eigvals[::-1]
         eigenvalues[i] = eigvals
 
@@ -334,7 +334,7 @@ def neighborhood_preservation_score(X_high, X_low, k=15):
     """
     计算高维空间和低维空间的邻域保持率（基于Jaccard相似度）
     :param X_high: 高维特征矩阵（如原始PCA或GPCA）
-    :param X_low: 低维嵌入矩阵（如STAGATE）
+    :param X_low: 低维嵌入矩阵
     :param k: 邻居数量
     :return: 平均Jaccard相似度
     """
