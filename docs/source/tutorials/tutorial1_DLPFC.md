@@ -111,7 +111,7 @@ clustered_adata = GATGAN.mclust_R(
     trained_adata, used_obsm="GATGAN", num_cluster=n_clusters
 )
 
-features = clustered_adata.obsm["STAGATE"]
+features = clustered_adata.obsm["GATGAN"]
 labels = clustered_adata.obs["mclust"].astype(int).values
 
 obs_df = clustered_adata.obs.dropna()
@@ -130,7 +130,7 @@ Plot the learned domains in UMAP and in tissue space, and compare them with the 
 UMAP:
 
 ```python
-sc.pp.neighbors(clustered_adata, use_rep="STAGATE")
+sc.pp.neighbors(clustered_adata, use_rep="GATGAN")
 sc.tl.umap(clustered_adata)
 
 plt.rcParams["figure.figsize"] = (3, 3)
