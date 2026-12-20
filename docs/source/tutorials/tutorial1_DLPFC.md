@@ -18,7 +18,7 @@ Data/
 
 ## Load and preprocess the data
 
-Set the R environment before importing GAT-GAN, because mclust is called through rpy2. Eager execution must be disabled before importing the model. Adjust the R paths to your own installation.
+Set the R environment before importing GAT-GAN, because mclust is called through rpy2. Adjust the R paths to your own installation.
 
 ```python
 import os
