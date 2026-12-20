@@ -6,16 +6,9 @@ This tutorial applies GAT-GAN to a mouse brain epigenomics section. LSI embeddin
 
 The section is the mouse brain ATAC data, stored as an .h5ad file together with a region label table. The data can be downloaded from [Google Drive](https://drive.google.com/drive/folders/1kwGuhtT0zOJO3EZbxpQgDoSF6dsZmXl2).
 
-```text
-Data/
-└── mb/
-    ├── mouse_brain_dataset_1.h5ad
-    └── adata_single _slice_BrainATAC_obs_region_refined.csv
-```
-
 ## Load and preprocess the data
 
-Disable eager execution, read the data, and check that spatial coordinates are present.
+Read the data, and check that spatial coordinates are present.
 
 ```python
 import tensorflow as tf
