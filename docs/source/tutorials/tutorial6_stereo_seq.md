@@ -4,7 +4,7 @@ This tutorial applies GAT-GAN to a Stereo-seq section of the mouse olfactory bul
 
 ## Dataset
 
-The section is the Stereo-seq mouse olfactory bulb dataset from [SEDR](https://github.com/JinmiaoChenLab/SEDR_analyses), originally from Chen et al., *Cell* (2022). It consists of a count matrix, a spot coordinate table, and a list of barcodes kept after tissue filtering. The data can be downloaded from [Google Drive](https://drive.google.com/file/d/1FcQ3yNMCbdgsOvIz20yKcEKhj4GYfJLp/view?usp=drive_link).
+The section is the Stereo-seq mouse olfactory bulb dataset from [SEDR](https://github.com/JinmiaoChenLab/SEDR_analyses), originally from Chen et al., *Cell* (2022). It consists of a count matrix, a spot coordinate table, and a list of barcodes kept after tissue filtering. The data can be downloaded from [Google Drive](https://drive.google.com/drive/folders/1kwGuhtT0zOJO3EZbxpQgDoSF6dsZmXl2).
 
 ```text
 Data/
