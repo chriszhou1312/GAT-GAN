@@ -3,7 +3,7 @@
 This tutorial applies GAT-GAN to a 10X Visium section of human breast cancer.
 ## Dataset
 
-The section comes from the CytAssist FFPE human breast cancer Visium dataset from 10X Genomics (Janesick et al., *Nature Communications*, 2023).  The processed data can be downloaded from [Google Drive](https://drive.google.com/file/d/10yOnd_3MVts2EIFoqV_vipkTgorqA8gM/view?usp=drive_link). The raw Space Ranger output is also available from the 10X data portal:
+The section comes from the CytAssist FFPE human breast cancer Visium dataset from 10X Genomics (Janesick et al., *Nature Communications*, 2023).  The processed data can be downloaded from [Google Drive](https://drive.google.com/drive/folders/1kwGuhtT0zOJO3EZbxpQgDoSF6dsZmXl2). The raw Space Ranger output is also available from the 10X data portal:
 
 ```text
 https://cf.10xgenomics.com/samples/spatial-exp/2.0.0/CytAssist_FFPE_Human_Breast_Cancer/CytAssist_FFPE_Human_Breast_Cancer_filtered_feature_bc_matrix.h5
