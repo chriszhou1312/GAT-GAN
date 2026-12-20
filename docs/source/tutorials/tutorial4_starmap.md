@@ -14,7 +14,7 @@ Data/
 
 ## Load and preprocess the data
 
-Set the R environment and disable eager execution before importing GAT-GAN. Adjust the R paths to your own installation.
+Set the R environment before importing GAT-GAN. Adjust the R paths to your own installation.
 
 ```python
 import os
