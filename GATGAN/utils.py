@@ -150,10 +150,10 @@ def mclust_R(adata, num_cluster, modelNames='EEE', used_obsm='GATGAN', random_se
     # new_type = refine_label(adata, key='mclust')
     # adata.obs['mclust'] = new_type
 
-    # adj_2d = distance.cdist(adata.obsm['spatial'], adata.obsm['spatial'], 'euclidean')
-    # refined_pred = refine(sample_id=adata.obs.index.tolist(),
-    #                       pred=adata.obs['mclust'].tolist(), dis=adj_2d, shape="hexagon")
-    # adata.obs['mclust'] = refined_pred
+    adj_2d = distance.cdist(adata.obsm['spatial'], adata.obsm['spatial'], 'euclidean')
+    refined_pred = refine(sample_id=adata.obs.index.tolist(),
+                          pred=adata.obs['mclust'].tolist(), dis=adj_2d, shape="hexagon")
+    adata.obs['mclust'] = refined_pred
 
     return adata
 
