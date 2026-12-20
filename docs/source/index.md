@@ -16,6 +16,9 @@ tutorials/tutorial5_osmfish
 tutorials/tutorial6_stereo_seq
 tutorials/tutorial7_slideseq
 tutorials/tutorial8_mouse_brain_epigenomics
+tutorials/tutorial9_mouse_spleen
+tutorials/tutorial10_pig_embryo
+tutorials/tutorial11_batch_effect
 api
 ```
 
