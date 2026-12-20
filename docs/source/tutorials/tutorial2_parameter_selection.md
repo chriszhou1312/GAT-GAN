@@ -6,7 +6,7 @@ The processed DLPFC data can be downloaded from [Google Drive](https://drive.goo
 
 ## Search strategy
 
-The search evaluates every candidate parameter set on every section: five sets times twelve sections gives sixty training rounds. For each round the same workflow as in Tutorial 1 is run — read and preprocess the section, build the spatial network, train GAT-GAN, cluster with mclust — and three metrics are recorded:
+The search evaluates every candidate parameter set on every section: five sets times twelve sections gives sixty training rounds. For each round the same workflow as in Tutorial 1 is run: read and preprocess the section, build the spatial network, train GAT-GAN, cluster with mclust, and three metrics are recorded:
 
 - **ARI** (Adjusted Rand Index): agreement with the manual layer annotation.
 - **SC** (Silhouette score): how well separated the clusters are in the embedding.
