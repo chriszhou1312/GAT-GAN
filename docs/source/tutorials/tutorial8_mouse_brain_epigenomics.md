@@ -4,7 +4,7 @@ This tutorial applies GAT-GAN to a mouse brain epigenomics section. LSI embeddin
 
 ## Dataset
 
-The section is the mouse brain ATAC data, stored as an .h5ad file together with a region label table. The data can be downloaded from [Google Drive](https://drive.google.com/file/d/1E2I114HuWyMuZqMSqQ89tZukQIe0ZtWs/view?usp=drive_link).
+The section is the mouse brain ATAC data, stored as an .h5ad file together with a region label table. The data can be downloaded from [Google Drive](https://drive.google.com/drive/folders/1kwGuhtT0zOJO3EZbxpQgDoSF6dsZmXl2).
 
 ```text
 Data/
