@@ -18,7 +18,7 @@ Data/
 
 ## Load and align the sections
 
-Disable eager execution, set the R environment, and read each section. Assign a batch label and ground-truth labels, drop spots with missing labels, align coordinates to section 151673, and add a section suffix to barcodes.
+Set the R environment, and read each section. Assign a batch label and ground-truth labels, drop spots with missing labels, align coordinates to section 151673, and add a section suffix to barcodes.
 
 ```python
 import os
