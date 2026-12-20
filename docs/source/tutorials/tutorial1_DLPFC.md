@@ -70,7 +70,7 @@ sc.pp.normalize_total(adata, target_sum=1e4)
 sc.pp.log1p(adata)
 ```
 
-Load the manual layer annotation into adata.obs["Ground Truth"] so we can evaluate the clustering later.
+Load the manual layer annotation into adata.obs["Ground Truth"].
 
 ```python
 ann_file = os.path.join("Data", section_id, f"{section_id}_truth.txt")
