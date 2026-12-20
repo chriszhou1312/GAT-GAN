@@ -108,7 +108,7 @@ print(f"Adjusted Rand Index (ARI) for {section_id}: {ARI:.4f}")
 Compute UMAP and save it together with spatial plots of the predicted and manual labels.
 
 ```python
-sc.pp.neighbors(clustered_adata, use_rep="STAGATE")
+sc.pp.neighbors(clustered_adata, use_rep="GATGAN")
 sc.tl.umap(clustered_adata)
 
 plt.rcParams["figure.figsize"] = (3, 3)
