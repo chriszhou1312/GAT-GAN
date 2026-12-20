@@ -129,9 +129,9 @@ for param_name, params in PARAM_SETS:
                         cy_num=cy_num, gloss_weight=gloss_weight)
 
                     clustered_adata = GATGAN.mclust_R(
-                        trained_adata, used_obsm="STAGATE", num_cluster=n_clusters)
+                        trained_adata, used_obsm="GATGAN", num_cluster=n_clusters)
 
-                    features = clustered_adata.obsm["STAGATE"]
+                    features = clustered_adata.obsm["GATGAN"]
                     labels = clustered_adata.obs["mclust"].astype(int).values
                     sil_score = silhouette_score(features, labels)
                     ch_score = calinski_harabasz_score(features, labels)
