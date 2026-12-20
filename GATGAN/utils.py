@@ -103,49 +103,6 @@ def mclust_R(adata, num_cluster, modelNames='EEE', used_obsm='GATGAN', random_se
     adata.obs['mclust'] = adata.obs['mclust'].astype('int')
     adata.obs['mclust'] = adata.obs['mclust'].astype('category')
 
-    # Extract the Gaussian mixture parameters from the R result.
-    parameters = res.rx2('parameters')
-
-    # Cluster means, shape (n_clusters, n_dim).
-    means = np.array(parameters.rx2('mean'))
-    means = means.T   # R returns (n_dim, n_clusters); transpose to (n_clusters, n_dim).
-
-    # Covariance matrices.
-    sigma_r = parameters.rx2('variance').rx2('sigma')
-    sigma_all = np.array(sigma_r).astype(float)
-
-    # For a 3D array (n_dim, n_dim, n_components), reshape to (n_components, n_dim, n_dim).
-    if sigma_all.ndim == 3:
-        covariances = np.transpose(sigma_all, (2, 0, 1)).copy()
-    # With a single component the shape is (n_dim, n_dim).
-    else:
-        covariances = sigma_all.reshape(1, sigma_all.shape[0], sigma_all.shape[1]).copy()
-
-    # Mixing proportions.
-    weights = np.array(parameters.rx2('pro'))
-
-    # Eigenvalues of each covariance matrix.
-    n_components = covariances.shape[0]
-    n_dim = covariances.shape[1]
-    eigenvalues = np.zeros((n_components, n_dim), dtype=float)
-
-    for i in range(n_components):
-        cov_i = np.array(covariances[i], dtype=float, copy=True)
-        # eigvalsh is for symmetric matrices and returns ascending real eigenvalues.
-        eigvals = np.linalg.eigvalsh(cov_i)
-        eigvals = eigvals[::-1]   # descending order
-        eigenvalues[i] = eigvals
-
-    # Keep only the first component, consistent with the original implementation.
-    eigenvalues = eigenvalues[0:1]
-
-    # Save the results to adata.uns.
-    adata.uns['after_eigenvalues']    = eigenvalues
-    adata.uns['after_means']          = means
-    adata.uns['after_covariances']    = covariances
-    adata.uns['after_weights']        = weights
-    adata.uns['after_cluster_labels'] = np.array(mclust_res, dtype=int)
-
     # Optional spatial refinement of the mclust labels.
     # new_type = refine_label(adata, key='mclust')
     # adata.obs['mclust'] = new_type
