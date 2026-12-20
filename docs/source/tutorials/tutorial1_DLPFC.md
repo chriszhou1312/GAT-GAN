@@ -4,7 +4,7 @@ This tutorial shows how to use GAT-GAN to identify spatial domains on the human 
 
 ## Dataset
 
-The DLPFC dataset contains 12 Visium sections from three donors, each with a manual annotation of the cortical layers that serves as ground truth. The data are released by the Lieber Institute for Brain Development and described in the [spatialLIBD project](https://research.libd.org/spatialLIBD/).
+The DLPFC dataset contains 12 Visium sections from three donors, each with a manual annotation of the cortical layers that serves as ground truth. The data are released by the Lieber Institute for Brain Development and described in the [spatialLIBD project](https://research.libd.org/spatialLIBD/). The processed data used in these tutorials can be downloaded from [Google Drive](https://drive.google.com/file/d/11cgfq5hqXMhnLDkGCzyHsrLjclAalyIB/view?usp=drive_link).
 
 The raw Space Ranger output for each section can be downloaded from AWS, for example section 151673:
 
