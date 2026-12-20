@@ -6,11 +6,6 @@ This tutorial applies GAT-GAN to the osmFISH mouse somatosensory cortex dataset.
 
 The section is the osmFISH mouse somatosensory cortex dataset from Codeluppi et al., *Nature Methods* (2018). It is provided as an `.h5ad` file, with the manual annotation stored in adata.obs["Region"]. The data can be downloaded from [Google Drive](https://drive.google.com/drive/folders/1kwGuhtT0zOJO3EZbxpQgDoSF6dsZmXl2).
 
-```text
-Data/
-└── osmFISH_cortex.h5ad
-```
-
 ## Load and preprocess the data
 
 Disable eager execution, then read the input file and place the spatial coordinates in adata.obsm["spatial"]. Observations labeled Excluded in Region are removed.
