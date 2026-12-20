@@ -6,12 +6,6 @@ This tutorial applies GAT-GAN to a STARmap section of the mouse visual cortex.
 
 The section is the STARmap mouse visual cortex dataset from Wang et al., *Science* (2018). It is provided as an .h5ad file with the manual layer labels stored in adata.obs["label"]. The data can be downloaded from [Google Drive](https://drive.google.com/drive/folders/1kwGuhtT0zOJO3EZbxpQgDoSF6dsZmXl2) or from [Zenodo](https://zenodo.org/records/15599070).
 
-```text
-Data/
-└── STARmap/
-    └── STARmap_20180505_BY3_1k.h5ad
-```
-
 ## Load and preprocess the data
 
 Set the R environment before importing GAT-GAN. Adjust the R paths to your own installation.
