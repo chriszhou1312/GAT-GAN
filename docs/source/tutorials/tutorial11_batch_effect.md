@@ -4,7 +4,7 @@ This tutorial applies GAT-GAN and Harmony to four DLPFC sections treated as sepa
 
 ## Dataset
 
-The section data consists of four Visium sections, each with a count matrix, spatial coordinates, and a ground-truth label table.
+The section data consists of four Visium sections, each with a count matrix, spatial coordinates, and a ground-truth label table. The data can be downloaded from [Google Drive](https://drive.google.com/file/d/11cgfq5hqXMhnLDkGCzyHsrLjclAalyIB/view?usp=drive_link).
 
 ```text
 Data/
