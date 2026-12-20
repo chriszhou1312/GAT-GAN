@@ -6,15 +6,9 @@ This tutorial applies GAT-GAN to a mouse spleen section. The label column Compar
 
 The section is the mouse spleen data, stored as an .h5ad file. The data can be downloaded from [Google Drive](https://drive.google.com/drive/folders/1kwGuhtT0zOJO3EZbxpQgDoSF6dsZmXl2).
 
-```text
-Data/
-└── ms/
-    └── mouse_spleen_dataset1.h5ad
-```
-
 ## Load and preprocess the data
 
-Disable eager execution, set the R environment, and read the data. Remove cells with missing labels and encode the labels as numeric values.
+Set the R environment, and read the data. Remove cells with missing labels and encode the labels as numeric values.
 
 ```python
 import tensorflow as tf
@@ -67,7 +61,7 @@ adata.X = scaler.fit_transform(X_dense).copy()
 
 ## Train GAT-GAN
 
-Build a KNN spatial graph, train GAT-GAN with 4 clusters, and cluster the spots with mclust.
+Build a KNN spatial graph, train GAT-GAN, and cluster the spots with mclust.
 
 ```python
 n_clusters = 4
