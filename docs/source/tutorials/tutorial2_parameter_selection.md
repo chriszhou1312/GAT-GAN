@@ -2,7 +2,7 @@
 
 [Tutorial 1](tutorial1_visium.md) uses a different parameter combination for each DLPFC section. This tutorial explains how those combinations were obtained with a grid search over five candidate parameter sets and all twelve sections. It covers the candidate sets, the evaluation metrics, the ranking rule used to pick the best combination, and the checkpoint mechanism that makes the search resumable.
 
-The processed DLPFC data can be downloaded from [Google Drive](https://drive.google.com/file/d/11cgfq5hqXMhnLDkGCzyHsrLjclAalyIB/view?usp=drive_link).
+The processed DLPFC data can be downloaded from [Google Drive](https://drive.google.com/drive/folders/1kwGuhtT0zOJO3EZbxpQgDoSF6dsZmXl2).
 
 ## Search strategy
 
