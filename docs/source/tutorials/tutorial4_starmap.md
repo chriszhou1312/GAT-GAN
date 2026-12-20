@@ -54,7 +54,7 @@ sc.pp.log1p(adata)
 
 ## Train GAT-GAN
 
-Build the spatial neighbor graph, train GAT-GAN, and cluster the spots into seven domains.
+Build the spatial neighbor graph, train GAT-GAN, and cluster the spots.
 
 ```python
 GATGAN.Cal_Spatial_Net(adata, rad_cutoff=400)
