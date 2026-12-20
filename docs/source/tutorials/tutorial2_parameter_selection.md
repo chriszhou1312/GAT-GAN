@@ -2,6 +2,8 @@
 
 [Tutorial 1](tutorial1_visium.md) uses a different parameter combination for each DLPFC section. This tutorial explains how those combinations were obtained with a grid search over five candidate parameter sets and all twelve sections. It covers the candidate sets, the evaluation metrics, the ranking rule used to pick the best combination, and the checkpoint mechanism that makes the search resumable.
 
+The processed DLPFC data can be downloaded from [Google Drive](https://drive.google.com/file/d/11cgfq5hqXMhnLDkGCzyHsrLjclAalyIB/view?usp=drive_link).
+
 ## Search strategy
 
 The search evaluates every candidate parameter set on every section: five sets times twelve sections gives sixty training rounds. For each round the same workflow as in Tutorial 1 is run — read and preprocess the section, build the spatial network, train GAT-GAN, cluster with mclust — and three metrics are recorded:
