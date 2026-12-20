@@ -77,7 +77,7 @@ os.makedirs(paga_dir, exist_ok=True)
 
 ## Train GAT-GAN
 
-Build a KNN spatial network, train GAT-GAN, and cluster the spots into 20 domains.
+Build a KNN spatial network, train GAT-GAN, and cluster the spots with mclust.
 
 ```python
 n_clusters = 20
