@@ -6,14 +6,9 @@ This tutorial applies GAT-GAN to a pig embryo metabolomics section.
 
 The section is the pig embryo metabolomics data, stored as an .h5ad file. The data can be downloaded from [Google Drive](https://drive.google.com/drive/folders/1kwGuhtT0zOJO3EZbxpQgDoSF6dsZmXl2).
 
-```text
-Data/
-└── pig_embryo_dataset.h5ad
-```
-
 ## Load and preprocess the data
 
-Disable eager execution, set the R environment, read the data, and select highly variable genes. Then normalize and log-transform the counts.
+Set the R environment, read the data, and select highly variable genes. Then normalize and log-transform the counts.
 
 ```python
 import tensorflow as tf
@@ -53,7 +48,7 @@ sc.pp.log1p(adata)
 
 ## Train GAT-GAN
 
-Build a radius-based spatial graph, train GAT-GAN with 8 clusters, cluster the spots with mclust, and save the clustered AnnData.
+Build a radius-based spatial graph, train GAT-GAN, cluster the spots with mclust, and save the clustered AnnData.
 
 ```python
 GATGAN.Cal_Spatial_Net(adata, rad_cutoff=1.5, model="Radius")
