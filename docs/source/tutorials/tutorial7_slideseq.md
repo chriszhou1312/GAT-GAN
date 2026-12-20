@@ -4,7 +4,7 @@ This tutorial applies GAT-GAN to a Slide-seqV2 section of the mouse olfactory bu
 
 ## Dataset
 
-The section is the Slide-seqV2 mouse olfactory bulb data (Puck_200127_15) from Stickels et al., *Nature Biotechnology* (2020). It consists of a count matrix, a bead location table, and a list of barcodes kept after tissue filtering. The data can be downloaded from [Google Drive](https://drive.google.com/file/d/1FcQ3yNMCbdgsOvIz20yKcEKhj4GYfJLp/view?usp=drive_link).
+The section is the Slide-seqV2 mouse olfactory bulb data (Puck_200127_15) from Stickels et al., *Nature Biotechnology* (2020). It consists of a count matrix, a bead location table, and a list of barcodes kept after tissue filtering. The data can be downloaded from [Google Drive](https://drive.google.com/drive/folders/1kwGuhtT0zOJO3EZbxpQgDoSF6dsZmXl2).
 
 ```text
 Data/
