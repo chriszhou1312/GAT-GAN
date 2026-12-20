@@ -8,7 +8,7 @@ The section is the osmFISH mouse somatosensory cortex dataset from Codeluppi et 
 
 ## Load and preprocess the data
 
-Disable eager execution, then read the input file and place the spatial coordinates in adata.obsm["spatial"]. Observations labeled Excluded in Region are removed.
+Read the input file and place the spatial coordinates in adata.obsm["spatial"]. Observations labeled Excluded in Region are removed.
 
 ```python
 import argparse
