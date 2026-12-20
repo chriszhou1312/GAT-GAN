@@ -6,17 +6,9 @@ This tutorial applies GAT-GAN to a Stereo-seq section of the mouse olfactory bul
 
 The section is the Stereo-seq mouse olfactory bulb dataset from [SEDR](https://github.com/JinmiaoChenLab/SEDR_analyses), originally from Chen et al., *Cell* (2022). It consists of a count matrix, a spot coordinate table, and a list of barcodes kept after tissue filtering. The data can be downloaded from [Google Drive](https://drive.google.com/drive/folders/1kwGuhtT0zOJO3EZbxpQgDoSF6dsZmXl2).
 
-```text
-Data/
-└── Stereo-seq_MoB/
-    ├── RNA_counts.tsv
-    ├── position.tsv
-    └── used_barcodes.txt
-```
-
 ## Load and preprocess the data
 
-Disable eager execution, then read the count matrix and coordinates and build an AnnData object. The coordinates are placed in adata.obsm["spatial"].
+Read the count matrix and coordinates and build an AnnData object. The coordinates are placed in adata.obsm["spatial"].
 
 ```python
 import tensorflow as tf
